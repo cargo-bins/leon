@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.5](https://github.com/cargo-bins/leon/compare/leon-v3.0.4...leon-v3.0.5) - 2026-12-29
+
+### Fixed
+
+- declare the Rust versions the crates really need ([#311](https://github.com/cargo-bins/leon/pull/311))
+
+### Other
+
+- check each crate on its rust-version ([#313](https://github.com/cargo-bins/leon/pull/313))
+
 ## [3.0.4](https://github.com/cargo-bins/leon/compare/leon-v3.0.3...leon-v3.0.4) - 2026-12-29
 
 ### Fixed

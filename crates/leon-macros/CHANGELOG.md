@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6](https://github.com/cargo-bins/leon/compare/leon-macros-v1.0.5...leon-macros-v1.0.6) - 2026-12-29
+
+### Fixed
+
+- declare the Rust versions the crates really need ([#311](https://github.com/cargo-bins/leon/pull/311))
+
 ## [1.0.5](https://github.com/cargo-bins/leon/compare/leon-macros-v1.0.4...leon-macros-v1.0.5) - 2026-12-29
 
 ### Other
