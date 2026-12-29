@@ -153,5 +153,7 @@ pub use values::*;
 mod error;
 mod macros;
 mod parser;
+#[cfg(test)]
+mod properties;
 mod template;
 mod values;
