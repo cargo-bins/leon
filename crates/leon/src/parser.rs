@@ -40,14 +40,16 @@ impl<'s> Template<'s> {
                             start += 2;
                             s = s.get(2..).unwrap();
                         }
-                        _ => {
-                            return Err(ParseError::escape(source, start, start + 1));
+                        next => {
+                            // The backslash and the character after it, if any.
+                            let end = start + next.map_or(0, char::len_utf8);
+                            return Err(ParseError::escape(source, start, end));
                         }
                     }
                 }
                 '{' => {
                     let Some((key, rest)) = s[1..].split_once('}') else {
-                        return Err(ParseError::unbalanced(source, start, start + s.len()));
+                        return Err(ParseError::unbalanced(source, start, start));
                     };
                     if let Some(index) = key.find('\\') {
                         return Err(ParseError::key_escape(source, start, start + 1 + index));
@@ -281,7 +283,7 @@ mod test_error {
     #[test]
     fn key_left_half() {
         let template = Template::parse("{ open").unwrap_err();
-        assert_eq!(template, ParseError::unbalanced("{ open", 0, 6));
+        assert_eq!(template, ParseError::unbalanced("{ open", 0, 0));
     }
 
     #[test]
@@ -329,6 +331,25 @@ mod test_error {
     #[test]
     fn end_escape() {
         let template = Template::parse(r"forget me not \").unwrap_err();
-        assert_eq!(template, ParseError::escape(r"forget me not \", 14, 15));
+        assert_eq!(template, ParseError::escape(r"forget me not \", 14, 14));
+    }
+
+    #[test]
+    fn bad_escape_of_wide_char() {
+        let template = Template::parse(r"not \é").unwrap_err();
+        assert_eq!(template, ParseError::escape(r"not \é", 4, 6));
+    }
+
+    /// The span shown is in the source, on character boundaries.
+    #[cfg(feature = "miette")]
+    #[test]
+    fn spans_in_source() {
+        for source in ["{ open", r"forget me not \", r"not \é", "{}", r"{\}", "}"] {
+            let err = Template::parse(source).unwrap_err();
+            for label in miette::Diagnostic::labels(&err).unwrap() {
+                let span = source.get(label.offset()..label.offset() + label.len());
+                assert!(span.is_some(), "{source:?}: {err}");
+            }
+        }
     }
 }
