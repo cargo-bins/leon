@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.4](https://github.com/cargo-bins/leon/compare/leon-v3.0.3...leon-v3.0.4) - 2026-12-29
+
+### Fixed
+
+- keep the spans of parse errors in the template ([#308](https://github.com/cargo-bins/leon/pull/308))
+
+### Other
+
+- properties of parsing and rendering on random templates ([#309](https://github.com/cargo-bins/leon/pull/309))
+
 ## [3.0.3](https://github.com/cargo-bins/leon/compare/leon-v3.0.2...leon-v3.0.3) - 2026-07-25
 
 ### Other
