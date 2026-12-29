@@ -64,6 +64,22 @@ jobs:
     - run: cargo hack check --feature-powerset -p leon
 
 
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: taiki-e/install-action@v2.91.6
+      with:
+        tool: cargo-hack
+
+    # The newest dependencies that still support each crate's rust-version.
+    - run: cargo update
+      env:
+        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+
+    - run: cargo hack check --rust-version --workspace --no-dev-deps
+
   fuzz:
     runs-on: ubuntu-latest
 
@@ -89,6 +105,7 @@ jobs:
     needs:
     - test
     - lint
+    - msrv
     - fuzz
     if: always() # always run even if dependencies fail
     runs-on: ubuntu-latest
