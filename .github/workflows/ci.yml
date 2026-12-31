@@ -51,7 +51,7 @@ jobs:
 
     - run: rustup component add rustfmt clippy
 
-    - uses: taiki-e/install-action@v2.91.6
+    - uses: taiki-e/install-action@v2.91.11
       with:
         tool: cargo-hack
 
@@ -69,7 +69,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - uses: taiki-e/install-action@v2.91.6
+    - uses: taiki-e/install-action@v2.91.11
       with:
         tool: cargo-hack
 
